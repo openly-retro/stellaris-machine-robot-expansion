@@ -96,7 +96,7 @@ oxr_mdlc_is_synthetic_empire = {
 		# Bio-robot species will have either Machine or Mechanical trait attached
 		# So just looking at archetype won't give accuracy
 		# owner_species = { is_archetype = XVCV_MDLC_BIO_ROBOT }  # AP
-		country.owner = { has_country_flag = synthetic_empire }
+		root.owner = { has_country_flag = synthetic_empire }
 		owner_species = { is_species_class = XVCV_MDLC_ROBOT }  # origin, mechanicals
 	}
 }
@@ -114,8 +114,15 @@ oxr_mdlc_can_species_be_assembled = {
 	has_oxr_mdlc_trait_world_machine_automaton = no
 	if = {
 		limit = {
-			country.owner = {
-				oxr_mdlc_has_mechanical_origin = yes
+			# Which can we use now in 4.6, country, or owner?
+			# wtaf and why is this broken now
+			OR = {
+				#country? = {
+				#	oxr_mdlc_has_mechanical_origin = yes
+				#}
+				owner? = {
+					oxr_mdlc_has_mechanical_origin = yes
+				}
 			}
 		}
 		oxr_mdlc_is_synthetic_empire = yes
@@ -634,35 +641,6 @@ has_oxr_mdlc_zone_pc_ringworld_machine_auto_energy = { num_zones = { type = oxr_
 has_oxr_mdlc_zone_pc_ringworld_machine_auto_energy_physics = { num_zones = { type = oxr_mdlc_zone_pc_ringworld_machine_auto_energy_physics value > 0 } }
 has_oxr_mdlc_zone_pc_ringworld_machine_auto_food_biology = { num_zones = { type = oxr_mdlc_zone_pc_ringworld_machine_auto_food_biology value > 0 } }
 
-has_mdlc_science_zone = {
-	colony = { 
-		OR = {
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_archive value > 0 }
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_science value > 0 }
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_physics value > 0 }
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_society value > 0 }
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_engineering value > 0 }
-		}
-	}
-}
-has_mdlc_unity_zone = {
-	colony = { 
-		OR = {
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_archive value > 0 }
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_unity value > 0 }
-		}
-	}
-}
-
-has_mdlc_industrial_zone = {
-	colony = { 
-		OR = {
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_alloys value > 0 }
-			num_zones = { type = oxr_mdlc_zone_pc_machine_auto_consumer_goods value > 0 }
-		}
-	}
-}
-
 ## AUTO-RINGWORLD
 has_rikk_mdlc_zone_pc_machine_ring_military = { num_zones = { type = rikk_mdlc_zone_pc_machine_ring_military value > 0 } }
 has_rikk_mdlc_zone_pc_machine_ring_urban_energy = { num_zones = { type = rikk_mdlc_zone_pc_machine_ring_urban_energy value > 0 } }
@@ -779,6 +757,24 @@ has_rikk_mdlc_origin_encrypted_protocol = { has_origin = rikk_mdlc_origin_encryp
 has_xvcv_mdlc_origin_synth_ascend = { has_origin = xvcv_mdlc_origin_synth_ascend }
 has_xvcv_mdlc_origin_mechanical_heritage = { has_origin = xvcv_mdlc_origin_mechanical_heritage }
 has_xvcv_mdlc_origin_start_with_colony = { has_origin = xvcv_mdlc_origin_start_with_colony }
+
+# These finisher origins were changed to be modifiers so players can rejoin MP after completion
+has_rikk_mdlc_origin_encrypted_protocol_warmachine = {
+	has_origin = rikk_mdlc_origin_encrypted_protocol
+	has_modifier = rikk_mdlc_origin_encrypted_protocol_warmachine_finished
+}
+has_rikk_mdlc_origin_encrypted_protocol_scrapbot = {
+	has_origin = rikk_mdlc_origin_encrypted_protocol
+	has_modifier = rikk_mdlc_origin_encrypted_protocol_scrapbot_finished
+}
+has_rikk_mdlc_origin_encrypted_protocol_production = {
+	has_origin = rikk_mdlc_origin_encrypted_protocol
+	has_modifier = rikk_mdlc_origin_encrypted_protocol_production_finished
+}
+has_rikk_mdlc_origin_encrypted_protocol_research = {
+	has_origin = rikk_mdlc_origin_encrypted_protocol
+	has_modifier = rikk_mdlc_origin_encrypted_protocol_research_finished
+}
 
 # TECHNOLOGY
 has_xvcv_mdlc_tech_automated_goods_manufacturing_1 = {

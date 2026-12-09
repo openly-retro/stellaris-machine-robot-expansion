@@ -126,3 +126,15 @@ oxr_planet_is_ship = {
 oxr_colonizable_is_planet = {
 	exists = planet
 }
+
+## Helpers for Rikk's decisions, the 4.6 engine complains that the rikk_mdlc_upgrade_decisions_cost_mult 
+# mult is '0' and 'will always be zero as it is modifying a base value of zero'
+
+rikk_planet_has_rikk_mdlc_upgrade_decisions_cost_mult_set = {
+	planet? = {
+		check_modifier_value = {
+			modifier = rikk_mdlc_upgrade_decisions_cost_mult
+			value < 0
+		}
+	}
+}
